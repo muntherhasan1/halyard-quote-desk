@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halyard Freight · Quote desk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 3v26" />
+        <path class="flag" d="M10 5l15 5-15 5z" />
+        <path d="M5 29h22" />
+      </svg>
+      <div>
+        <h1>Halyard Freight</h1>
+        <p class="tagline">Quote desk</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="storage-banner" class="banner" role="alert" hidden></div>
+
+  <main class="layout">
+    <div class="left-col">
+    <section class="panel intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">New quote request</h2>
+      <label class="field-label" for="email">Paste the customer's email</label>
+      <textarea id="email" rows="11" spellcheck="false"
+        placeholder="Paste the whole email here: subject, body, signature and all."></textarea>
+
+      <div class="readout" aria-labelledby="readout-title">
+        <h3 id="readout-title">What the email says</h3>
+        <p class="readout-help">Check each field against the email. You can type over anything before adding it.</p>
+        <div class="fields" id="fields"></div>
+      </div>
+
+      <div class="actions">
+        <button id="add" class="primary" type="button" disabled>Add to queue</button>
+        <button id="clear" class="ghost" type="button">Clear</button>
+        <span class="kbd-hint">or press Ctrl + Enter</span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- For shippers who phone instead of emailing. novalidate: the desk shows its own messages.
+         The form has no action and the page's security policy blocks sending forms, so nothing leaves this browser. -->
+    <section class="panel phone" aria-labelledby="phone-title">
+      <h2 id="phone-title">Request by phone</h2>
+      <form id="phone-form" class="phone-form" novalidate>
+        <div class="phone-fields">
+          <div class="field" data-phone="pickupZip">
+            <label for="p-pickupZip">Pickup ZIP</label>
+            <input id="p-pickupZip" name="pickupZip" type="text" inputmode="numeric" autocomplete="off"
+              maxlength="10" placeholder="e.g. 43215" aria-describedby="e-pickupZip">
+            <p class="error" id="e-pickupZip"></p>
+          </div>
+          <div class="field" data-phone="deliveryZip">
+            <label for="p-deliveryZip">Delivery ZIP</label>
+            <input id="p-deliveryZip" name="deliveryZip" type="text" inputmode="numeric" autocomplete="off"
+              maxlength="10" placeholder="e.g. 75201" aria-describedby="e-deliveryZip">
+            <p class="error" id="e-deliveryZip"></p>
+          </div>
+          <div class="field" data-phone="pickupDate">
+            <label for="p-pickupDate">Pickup date</label>
+            <input id="p-pickupDate" name="pickupDate" type="date" aria-describedby="e-pickupDate">
+            <p class="error" id="e-pickupDate"></p>
+          </div>
+          <div class="field" data-phone="trailer">
+            <label for="p-trailer">Trailer type</label>
+            <select id="p-trailer" name="trailer">
+              <option value="">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="phone-add" class="primary" type="submit">Add to queue</button>
+        </div>
+        <p id="phone-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    </div>
+
+    <section class="panel queue" aria-labelledby="queue-title">
+      <div class="queue-head">
+        <h2 id="queue-title">Queue</h2>
+        <span id="queue-count" class="count"></span>
+      </div>
+      <p id="queue-note" class="queue-note">Saved in this browser, oldest first.</p>
+      <div id="undo-bar" class="undo-bar" hidden>
+        <span id="undo-text"></span>
+        <button id="undo" type="button" class="link">Undo</button>
+      </div>
+      <ol id="queue-list" class="queue-list"></ol>
+      <p id="queue-empty" class="empty">No requests yet. Paste an email to start.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Runs on this computer only. Emails are read here and never sent anywhere.</footer>
+</body>
+</html>

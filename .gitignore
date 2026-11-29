@@ -1,0 +1,7 @@
+# Local Claude Code settings for this computer only
+.claude/
+
+# Dependencies, Vercel's local link folder, and secrets
+node_modules/
+.vercel/
+.env*
