@@ -1,0 +1,4 @@
+# Upload only what the live site needs: the page and its files, plus Vercel's settings.
+/*
+!public
+!vercel.json
